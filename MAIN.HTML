@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Harvest & Hearth — Fresh Food Co. (Full Site)</title>
+  <meta name="description" content="Harvest & Hearth — farm-to-table meals, seasonal menu, catering, recipes, community programs, and sustainability." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--accent:#E8592A;--muted:#6B7280;--bg:#FBFAF9;--card:#FFFFFF;--radius:14px;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#0f172a;line-height:1.55}
+    a{color:inherit}
+    .wrap{max-width:1200px;margin:0 auto;padding:30px}
+    header{position:sticky;top:0;backdrop-filter:blur(6px);background:rgba(255,255,255,0.7);border-bottom:1px solid rgba(15,23,42,0.04);z-index:40}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#FFEFE6,#FFD7C2);display:flex;align-items:center;justify-content:center;font-weight:800;color:#7A2C0F}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{font-weight:600;color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px}
+    nav a:hover{background:rgba(232,89,42,0.06);color:var(--accent)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:28px 0}
+    .hero h1{font-size:40px;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 18px;font-size:17px}
+    .cta{display:flex;gap:12px}
+    .btn{background:var(--accent);color:white;padding:12px 18px;border-radius:12px;border:none;cursor:pointer;font-weight:700}
+    .btn.ghost{background:transparent;color:var(--accent);border:2px solid rgba(232,89,42,0.12)}
+    .card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:0 6px 22px rgba(15,23,42,0.05)}
+
+    /* Sections */
+    section{margin-top:34px}
+    h2{margin:6px 0 12px;font-size:22px}
+    .muted{color:var(--muted)}
+
+    /* Menu grid */
+    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .menu-item{border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#fff,#fff);border:1px solid #f3e9e6}
+    .menu-item img{width:100%;height:220px;object-fit:cover;display:block}
+    .menu-item .meta{padding:12px}
+    .price{float:right;font-weight:700;color:var(--accent)}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .gallery img{width:100%;height:140px;object-fit:cover;border-radius:10px;cursor:pointer}
+
+    /* Blog list */
+    .blog-list{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .post{display:flex;gap:12px}
+    .post img{width:140px;height:100px;object-fit:cover;border-radius:8px}
+
+    /* Team */
+    .team{display:flex;gap:12px;flex-wrap:wrap}
+    .member{flex:1 1 220px;background:#fff;border-radius:12px;padding:12px;border:1px solid #f3e9e6}
+    .member img{width:100%;height:180px;object-fit:cover;border-radius:10px}
+
+    /* FAQ */
+    .faq{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .faq-item{background:#fff;padding:12px;border-radius:10px;border:1px solid #F3EDEB}
+
+    /* Footer */
+    footer{margin-top:48px;padding:28px 0;color:var(--muted);font-size:14px}
+
+    /* Responsive */
+    @media (max-width:980px){.hero{grid-template-columns:1fr}.menu-grid{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(3,1fr)}.blog-list{grid-template-columns:1fr}.faq{grid-template-columns:1fr}.team{flex-direction:column}}
+    @media (max-width:520px){.menu-grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}nav{display:none}.hero h1{font-size:26px}}
+
+    /* Utility */
+    .small{font-size:13px;color:var(--muted)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid #F6EEE9;font-weight:600}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="header-inner">
+        <div class="brand">
+          <div class="logo">H&h</div>
+          <div>
+            <div style="font-weight:800">Harvest & Hearth</div>
+            <div class="small">Farm-to-table — Seasonal • Sustainable • Community</div>
+          </div>
+        </div>
+        <nav>
+          <a href="#menu">Menu</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#catering">Catering</a>
+          <a href="#recipes">Recipes</a>
+          <a href="#blog">Blog</a>
+          <a href="#careers">Careers</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <h1> Fresh seasonal meals, hand-crafted daily — delivered to your table.</h1>
+        <p class="muted">We partner with local farmers and artisans to craft balanced, flavorful dishes — from quick weekday bowls to large-scale event catering. Explore our menu, read our stories, and join our mission for sustainable food.</p>
+        <div class="cta">
+          <button class="btn" onclick="document.location.hash='#menu'">Order Online</button>
+          <button class="btn ghost" onclick="document.location.hash='#catering'">Catering & Events</button>
+        </div>
+
+        <div style="margin-top:18px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px">
+          <div class="card">
+            <h3 style="margin:0 0 8px">Daily Specials</h3>
+            <p class="muted" style="margin:0">Each day we rotate seasonal specials based on what our farmers bring in — follow our Instagram for daily updates and behind-the-scenes.</p>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 8px">Sustainability</h3>
+            <p class="muted" style="margin:0">Compostable packaging, food-waste recovery, and long-term fair contracts with our growers.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:0;overflow:hidden">
+        <picture>
+          <source srcset="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200&auto=format&fit=crop" media="(min-width:800px)">
+          <img src="https://images.unsplash.com/photo-1523986371872-9d3ba2e2f642?q=80&w=800&auto=format&fit=crop" alt="Fresh meals" style="width:100%;height:100%;display:block;object-fit:cover;min-height:320px;">
+        </picture>
+      </div>
+    </section>
+
+    <!-- MENU (expanded) -->
+    <section id="menu">
+      <h2>Our Menu — Full Selection</h2>
+      <p class="muted">Designed for balance: proteins, whole grains, seasonal vegetables, and house-made sauces. Prices in INR. All items can be customized for vegetarian, vegan, or gluten-free requests.</p>
+
+      <div class="menu-grid" style="margin-top:14px">
+        <!-- Repeat many items to make it long -->
+        <div class="menu-item card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1543352634-4a1a2e1d8a6a?q=80&w=1200&auto=format&fit=crop" alt="Farm Bowl">
+          <div class="meta">
+            <h3 style="margin:0">Farm Bowl <span class="price">₹249</span></h3>
+            <p class="muted">Quinoa, roasted seasonal vegetables, chickpeas, baby spinach, avocado, lemon-tahini dressing.</p>
+            <p class="small" style="margin-top:8px">Protein: Chickpeas • Prep time: 10–12 mins</p>
+          </div>
+        </div>
+
+        <div class="menu-item card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=1200&auto=format&fit=crop" alt="Herb Chicken Sandwich">
+          <div class="meta">
+            <h3 style="margin:0">Herb Chicken Sandwich <span class="price">₹299</span></h3>
+            <p class="muted">Marinated chicken, herb aioli, pickled red onion, on rustic sourdough. Served with house slaw.</p>
+            <p class="small">Protein: Chicken • Add fries ₹79</p>
+          </div>
+        </div>
+
+        <div class="menu-item card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1551218808-94e220e084d2?q=80&w=1200&auto=format&fit=crop" alt="Parfait">
+          <div class="meta">
+            <h3 style="margin:0">Honey Yogurt Parfait <span class="price">₹149</span></h3>
+            <p class="muted">Greek yogurt, seasonal fruit, house granola, local honey drizzle.</p>
+            <p class="small">Vegetarian • Kid-friendly</p>
+          </div>
+        </div>
+
+        <div class="menu-item card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1604908177522-06f7d9b6f2e7?q=80&w=1200&auto=format&fit=crop" alt="Lentil Soup">
+          <div class="meta">
+            <h3 style="margin:0">Slow-Cooked Lentil Soup <span class="price">₹179</span></h3>
+            <p class="muted">Red lentils, cumin, slow-simmered stock, finished with lemon and parsley. Served with whole-grain flatbread.</p>
+            <p class="small">Vegan option available</p>
+          </div>
+        </div>
+
+        <div class="menu-item card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop" alt="Grilled Fish">
+          <div class="meta">
+            <h3 style="margin:0">Grilled Coastal Fish <span class="price">₹399</span></h3>
+            <p class="muted">Locally caught fish, charred lemon, herb butter, seasonal greens.</p>
+            <p class="small">Gluten-free</p>
+          </div>
+        </div>
+
+        <div class="menu-item card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop" alt="Pasta">
+          <div class="meta">
+            <h3 style="margin:0">Whole Grain Pesto Pasta <span class="price">₹329</span></h3>
+            <p class="muted">House basil pesto, toasted pine nuts, parmesan, cherry tomatoes.</p>
+            <p class="small">Vegetarian • Add grilled chicken ₹120</p>
+          </div>
+        </div>
+
+        <!-- add more items to make it long -->
+        <div class="menu-item card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?q=80&w=1200&auto=format&fit=crop" alt="Tacos">
+          <div class="meta">
+            <h3 style="margin:0">Street Tacos Trio <span class="price">₹269</span></h3>
+            <p class="muted">Three soft tacos (spiced paneer, slow-cooked beef, roasted veg) with salsa roja and cilantro.</p>
+            <p class="small">Customizable heat level</p>
+          </div>
+        </div>
+
+        <div class="menu-item card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1200&auto=format&fit=crop" alt="Salad">
+          <div class="meta">
+            <h3 style="margin:0">Citrus Kale Salad <span class="price">₹219</span></h3>
+            <p class="muted">Lacinato kale, roasted squash, toasted seeds, orange segments, citrus vinaigrette.</p>
+            <p class="small">Vegan</p>
+          </div>
+        </div>
+
+        <div class="menu-item card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?q=80&w=1200&auto=format&fit=crop" alt="Burger">
+          <div class="meta">
+            <h3 style="margin:0">Smoked Beet Burger <span class="price">₹259</span></h3>
+            <p class="muted">Smoky beet patty, vegan aioli, pickles, seeded bun. Served with mixed greens.</p>
+            <p class="small">Vegetarian • Vegan bun available</p>
+          </div>
+        </div>
+
+        <div class="menu-item card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=1200&auto=format&fit=crop" alt="Dessert">
+          <div class="meta">
+            <h3 style="margin:0">Seasonal Fruit Tart <span class="price">₹199</span></h3>
+            <p class="muted">Buttery crust, lemon custard, glazed seasonal fruit (served chilled).</p>
+            <p class="small">Contains dairy</p>
+          </div>
+        </div>
+
+        <!-- more items for a very long menu -->
+        <div class="menu-item card"><img loading="lazy" src="https://images.unsplash.com/photo-1512058564366-c9e3b9a4b0d0?q=80&w=1200&auto=format&fit=crop" alt="Wrap"><div class="meta"><h3 style="margin:0">Grilled Veg Wrap <span class="price">₹189</span></h3><p class="muted">Zucchini, bell pepper, hummus, rocket, whole-wheat wrap.</p></div></div>
+        <div class="menu-item card"><img loading="lazy" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1200&auto=format&fit=crop" alt="Smoothie"><div class="meta"><h3 style="margin:0">Green Smoothie <span class="price">₹129</span></h3><p class="muted">Spinach, banana, almond milk, chia seeds — energizing blend.</p></div></div>
+        <div class="menu-item card"><img loading="lazy" src="https://images.unsplash.com/photo-1543353071-087092ec393a?q=80&w=1200&auto=format&fit=crop" alt="Stew"><div class="meta"><h3 style="margin:0">Hearty Vegetable Stew <span class="price">₹229</span></h3><p class="muted">Root vegetables, herbs, slow-simmered stock, served with brown rice.</p></div></div>
+
+      </div>
+
+      <div style="margin-top:18px" class="card">
+        <h3 style="margin:0 0 8px">Allergen & Nutrition Guide</h3>
+        <p class="muted" style="margin:0">We provide full nutrition facts and allergen information on request. Common allergens: dairy, nuts, gluten, soy, sesame. Please alert staff for severe allergies — cross-contact may occur.</p>
+      </div>
+    </section>
+
+    <!-- GALLERY (large photos) -->
+    <section id="gallery">
+      <h2>Gallery — Our Kitchen & Dishes</h2>
+      <p class="muted">A visual tour of our kitchen, farmers, plated dishes, events, and behind-the-scenes — click any image to view larger.</p>
+      <div class="gallery" style="margin-top:12px">
+        <img loading="lazy" onclick="openLightbox(this.src)" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800&auto=format&fit=crop" alt="Gallery 1">
+        <img loading="lazy" onclick="openLightbox(this.src)" src="https://images.unsplash.com/photo-1523986371872-9d3ba2e2f642?q=80&w=800&auto=format&fit=crop" alt="Gallery 2">
+        <img loading="lazy" onclick="openLightbox(this.src)" src="https://images.unsplash.com/photo-1543352634-4a1a2e1d8a6a?q=80&w=800&auto=format&fit=crop" alt="Gallery 3">
+        <img loading="lazy" onclick="openLightbox(this.src)" src="https://images.unsplash.com/photo-1551218808-94e220e084d2?q=80&w=800&auto=format&fit=crop" alt="Gallery 4">
+
+        <img loading="lazy" onclick="openLightbox(this.src)" src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=800&auto=format&fit=crop" alt="Gallery 5">
+        <img loading="lazy" onclick="openLightbox(this.src)" src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop" alt="Gallery 6">
+        <img loading="lazy" onclick="openLightbox(this.src)" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=800&auto=format&fit=crop" alt="Gallery 7">
+        <img loading="lazy" onclick="openLightbox(this.src)" src="https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=800&auto=format&fit=crop" alt="Gallery 8">
+      </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);align-items:center;justify-content:center;z-index:80" onclick="closeLightbox(event)">
+      <img id="lightbox-img" src="" alt="" style="max-width:92%;max-height:86%;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,0.6)">
+    </div>
+
+    <!-- CATERING -->
+    <section id="catering">
+      <h2>Catering & Events</h2>
+      <p class="muted">Corporate lunches, private parties, and weddings — custom menus, dietary accommodations, setup & service. We cater groups of 10–1000.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px">
+        <div class="card">
+          <h3>Signature Packages</h3>
+          <ul class="muted">
+            <li><strong>Harvest Buffet</strong> — Seasonal starters, two mains, three sides, dessert. From ₹499/person.</li>
+            <li><strong>Office Power Lunch</strong> — Individually boxed meals, healthy portions. From ₹279/person.</li>
+            <li><strong>Festival Feast</strong> — Traditional spreads with chef service. Price on request.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>How it works</h3>
+          <ol class="muted">
+            <li>Tell us event date, guest count, and dietary needs.</li>
+            <li>We send a proposal with menu options and pricing within 48 hours.</li>
+            <li>Deposit to confirm — final menu and counts due 7 days before event.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECIPES / KNOWLEDGE BASE -->
+    <section id="recipes">
+      <h2>Recipes & Kitchen Tips</h2>
+      <p class="muted">We share favorite recipes from our chefs and seasonal tips so you can cook better at home. Below are a few of our most-read guides.</p>
+      <div class="blog-list" style="margin-top:12px">
+        <article class="post card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1512058564366-c9e3b9a4b0d0?q=80&w=800&auto=format&fit=crop" alt="Post 1">
+          <div style="padding:8px">
+            <h3 style="margin:0">How to Build a Balanced Bowl</h3>
+            <p class="muted" style="margin:6px 0">Layer flavors and textures: a grain base, roasted veg, pickles, protein, sauce. Tips for batch-prep.</p>
+          </div>
+        </article>
+
+        <article class="post card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=800&auto=format&fit=crop" alt="Post 2">
+          <div style="padding:8px">
+            <h3 style="margin:0">Simple Ferments for Beginners</h3>
+            <p class="muted" style="margin:6px 0">Basic lacto-fermentation for vegetables — why it matters and how to start in 48 hours.</p>
+          </div>
+        </article>
+      </div>
+
+      <div style="margin-top:12px" class="card">
+        <h3>Cooking Tip: Roasting Veg for Maximum Flavor</h3>
+        <p class="muted">Toss in oil, salt, and a pinch of sugar; roast at 220°C for caramelization. Don’t overcrowd the pan. Use high heat for quick browning; low and slow for tender roots.</p>
+      </div>
+    </section>
+
+    <!-- BLOG/PRESS (long content) -->
+    <section id="blog">
+      <h2>Stories — From Our Farm & Kitchen</h2>
+      <article class="card" style="margin-top:12px;padding:18px">
+        <h3>Partnering With Local Farmers: A Year in Review</h3>
+        <p class="muted">We committed to multi-year contracts with five small farms in 2024. This allowed them to invest in irrigation and bulk-seed purchases, increasing yields and farmer income by measurable amounts. Our culinary team visits monthly to support crop planning — matching menus to peak seasons ensures less waste and better flavor.</p>
+        <p class="muted">We also piloted a food-rescue program that redistributed surplus meals to shelters across the city. Over twelve months, we diverted over 4,000 meals from landfill.</p>
+      </article>
+
+      <article class="card" style="margin-top:12px;padding:18px">
+        <h3>How We Reduced Plastic: Packaging Rework</h3>
+        <p class="muted">Switching to compostable clamshells and plant-based cutlery reduced our non-recyclable waste stream by 78%. Learn about our material choices and vendor audits in this post.</p>
+      </article>
+    </section>
+
+    <!-- TEAM -->
+    <section id="team">
+      <h2>Meet the Team</h2>
+      <div class="team" style="margin-top:12px">
+        <div class="member">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1200&auto=format&fit=crop" alt="Chef">
+          <h3 style="margin:8px 0 4px">Chef Aarav Sharma — Head Chef</h3>
+          <p class="muted">Farm-driven cooking philosophy, 12 years in sustainable kitchens. Loves spice blends and slow braises.</p>
+        </div>
+        <div class="member">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1545996124-1a9c8d4b86d7?q=80&w=1200&auto=format&fit=crop" alt="Manager">
+          <h3 style="margin:8px 0 4px">Leena Patil — Operations</h3>
+          <p class="muted">Logistics, vendor relationships, and quality control. Ensures orders reach customers hot and on time.</p>
+        </div>
+        <div class="member">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=1200&auto=format&fit=crop" alt="Farmer">
+          <h3 style="margin:8px 0 4px">Ramesh — Farmer Partner</h3>
+          <p class="muted">Organic vegetable grower, crop rotation expert, supplies our seasonal greens and herbs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUSTAINABILITY & COMMUNITY -->
+    <section id="sustainability">
+      <h2>Sustainability & Community</h2>
+      <p class="muted">We invest in the local food system: farmer training, compost collection services, and meal donations. Below are our core initiatives with measurable targets.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px">
+        <div class="card"><h4 style="margin:0 0 8px">Zero Waste</h4><p class="muted" style="margin:0">Target: 95% diversion by 2026 — composting, anaerobic digestion partnerships, and surplus redistribution.</p></div>
+        <div class="card"><h4 style="margin:0 0 8px">Fair Contracts</h4><p class="muted" style="margin:0">Multi-year purchase commitments to farmers to stabilize incomes.</p></div>
+        <div class="card"><h4 style="margin:0 0 8px">Community Kitchen</h4><p class="muted" style="margin:0">Weekly free meals for those in need on Saturdays — volunteer-run.</p></div>
+      </div>
+    </section>
+
+    <!-- CAREERS -->
+    <section id="careers">
+      <h2>Careers</h2>
+      <p class="muted">Join our growing team — we hire cooks, delivery staff, operations, and marketing. We offer training, benefits, and growth opportunities.</p>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px">
+        <div class="card"><h4 style="margin:0">Sous Chef</h4><p class="muted">Experience in high-volume kitchens, knowledge of seasonal cooking. Email resume to careers@harvesthearth.example</p></div>
+        <div class="card"><h4 style="margin:0">Delivery Lead</h4><p class="muted">Logistics experience and people management. Must be comfortable with maps and route optimization.</p></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <h2>FAQ</h2>
+      <div class="faq" style="margin-top:12px">
+        <div class="faq-item"><strong>Do you deliver?</strong><p class="muted">Yes — within a 6 km radius; express delivery available for select zones.</p></div>
+        <div class="faq-item"><strong>Do you offer subscriptions?</strong><p class="muted">Yes — weekly meal plans with flexible skip/cancel policies.</p></div>
+        <div class="faq-item"><strong>Can I book catering for 500+ guests?</strong><p class="muted">Yes — we have modular setups and partner caterers for very large events.</p></div>
+        <div class="faq-item"><strong>Are ingredients organic?</strong><p class="muted">We source organic where feasible and prioritize farmer transparency; not all items are certified organic.</p></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Contact & Location</h2>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:12px">
+        <div class="card">
+          <h3 style="margin:0 0 8px">Visit or Write</h3>
+          <p class="muted" style="margin:0 0 8px">Address: 12 Orchard Lane, Greenpark, City — Open daily 9:00 AM–9:00 PM. Phone: +91 98765 43210</p>
+
+          <h4 style="margin-top:12px">Send a message</h4>
+          <form onsubmit="event.preventDefault();alert('Thanks — we received your message.');" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <input required placeholder="Name" style="padding:10px;border-radius:8px;border:1px solid #E9E7E5">
+            <input required type="email" placeholder="Email" style="padding:10px;border-radius:8px;border:1px solid #E9E7E5">
+            <input placeholder="Phone" style="padding:10px;border-radius:8px;border:1px solid #E9E7E5" />
+            <select style="padding:10px;border-radius:8px;border:1px solid #E9E7E5"><option>General</option><option>Order</option><option>Catering</option></select>
+            <textarea required placeholder="Message" style="grid-column:1 / -1;padding:10px;border-radius:8px;border:1px solid #E9E7E5" rows="5"></textarea>
+            <button class="btn" type="submit">Send Message</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 8px">Map & Hours</h3>
+          <p class="muted" style="margin:0 0 8px">Open: Mon–Sat 9:00–21:00, Sun 9:00–16:00</p>
+          <!-- Static placeholder map image -->
+          <img loading="lazy" src="https://images.unsplash.com/photo-1541068824-3f5a4f6f8d2d?q=80&w=800&auto=format&fit=crop" alt="Map" style="width:100%;border-radius:8px">
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>© <strong>Harvest & Hearth</strong> 2025. All rights reserved.</div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="small">Follow us</div>
+          <div style="display:flex;gap:10px"><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">X</a></div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function openLightbox(src){document.getElementById('lightbox-img').src=src;document.getElementById('lightbox').style.display='flex'}
+    function closeLightbox(e){if(e.target.id==='lightbox' || e.target.id==='lightbox-img'){document.getElementById('lightbox').style.display='none'}}
+  </script>
+</body>
+</html>
